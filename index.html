@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Studio – Resize, Compress & Edit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>📷 Photo Studio</h1><p>Resize, compress and edit photos — 100% in your browser.</p></header>
+<main>
+  <section id="drop" class="drop">
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <p><b>Drop photos here</b> or <button id="pick">choose files</button></p>
+  </section>
+  <section id="workspace" hidden>
+    <div class="preview">
+      <div class="stage"><canvas id="canvas"></canvas></div>
+      <div id="info" class="info"></div>
+      <div id="thumbs" class="thumbs"></div>
+    </div>
+    <aside class="panel">
+      <details open><summary>Resize</summary>
+        <label>Width (px) <input type="number" id="w" min="1" placeholder="auto"></label>
+        <label>Height (px) <input type="number" id="h" min="1" placeholder="auto"></label>
+        <label class="row"><input type="checkbox" id="lock" checked> Keep aspect ratio</label>
+        <label>Scale <input type="range" id="scale" min="5" max="100" value="100"><output id="scaleOut">100%</output></label>
+      </details>
+      <details open><summary>Compress &amp; Format</summary>
+        <label>Format <select id="fmt"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
+        <label>Quality <input type="range" id="q" min="1" max="100" value="80"><output id="qOut">80</output></label>
+        <label>Target size (KB, optional) <input type="number" id="target" min="1" placeholder="e.g. 200"></label>
+      </details>
+      <details><summary>Crop &amp; Transform</summary>
+        <label>Crop ratio <select id="crop"><option value="0">Original</option><option value="1">1:1</option><option value="1.3333">4:3</option><option value="1.7778">16:9</option><option value="0.8">4:5</option><option value="0.5625">9:16</option></select></label>
+        <div class="btns">
+          <button data-act="rotL">⟲ 90°</button><button data-act="rotR">⟳ 90°</button>
+          <button data-act="flipH">⇋ Flip H</button><button data-act="flipV">⇅ Flip V</button>
+        </div>
+      </details>
+      <details><summary>Adjustments</summary>
+        <label>Brightness <input type="range" data-f="brightness" min="0" max="200" value="100"></label>
+        <label>Contrast <input type="range" data-f="contrast" min="0" max="200" value="100"></label>
+        <label>Saturation <input type="range" data-f="saturate" min="0" max="200" value="100"></label>
+        <label>Hue <input type="range" data-f="hue-rotate" min="0" max="360" value="0"></label>
+        <label>Blur <input type="range" data-f="blur" min="0" max="10" value="0"></label>
+        <label>Grayscale <input type="range" data-f="grayscale" min="0" max="100" value="0"></label>
+        <label>Sepia <input type="range" data-f="sepia" min="0" max="100" value="0"></label>
+        <label>Invert <input type="range" data-f="invert" min="0" max="100" value="0"></label>
+      </details>
+      <div class="btns">
+        <button id="reset">Reset</button>
+        <button id="dl" class="primary">Download</button>
+        <button id="dlAll" class="primary">Download all</button>
+      </div>
+    </aside>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
