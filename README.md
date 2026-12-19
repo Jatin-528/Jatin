@@ -9,6 +9,7 @@ A privacy-friendly photo resizer, compressor and editor that runs entirely in yo
 - Convert between JPEG, WebP and PNG
 - Crop to ratios (1:1, 4:3, 16:9, 4:5, 9:16), rotate, flip
 - Brightness, contrast, saturation, hue, blur, grayscale, sepia, invert
+- Duplicate a photo (with edits applied) or copy it to the clipboard
 - Live before/after file size and dimensions
 
 ## Run

@@ -113,3 +113,24 @@ async function save(it){
 }
 $('dl').onclick = () => save(items[cur]);
 $('dlAll').onclick = async () => { for (const it of items) { await save(it); await new Promise(r => setTimeout(r, 300)); } };
+
+// ---------- duplicate & copy ----------
+// Duplicate: bakes the current edits into a new photo and resets the controls
+$('dup').onclick = async () => {
+  const it = items[cur], b = await encode(build(it, S));
+  const url = URL.createObjectURL(b), img = new Image();
+  img.src = url; await img.decode();
+  const name = it.file.name.replace(/\.[^.]+$/, '') + '-copy.' + ext($('fmt').value);
+  items.splice(cur + 1, 0, { file: new File([b], name, { type: b.type }), img, url });
+  cur++; thumbs(); $('reset').click();
+};
+
+// Copy to clipboard (clipboard images must be PNG; needs HTTPS or localhost)
+$('copy').onclick = async () => {
+  const b = await toBlob(build(items[cur], S), 'image/png');
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]);
+    $('copy').textContent = 'Copied ✓';
+  } catch { alert('Clipboard copy is not supported in this browser.'); }
+  setTimeout(() => $('copy').textContent = 'Copy', 1500);
+};
